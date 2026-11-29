@@ -319,10 +319,11 @@ main > p:not([role="status"]) {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 24px;
 }
 
 .controls button {
+  flex: 1; /* Stretches each button to share the full row width equally */
   background: linear-gradient(180deg, #fcf8f0 0%, #e3d7c1 100%);
   border: 2px solid #2b2118;
   border-bottom-width: 4px;
@@ -333,6 +334,7 @@ main > p:not([role="status"]) {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
+  text-align: center;
 }
 
 .controls button:hover:not(:disabled) {
@@ -361,20 +363,19 @@ main > p:not([role="status"]) {
 
 /* Station Counter */
 .radio > span {
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #6e5c4b;
-  margin-bottom: 16px;
+  display: none;
 }
 
+/* ========== CAR RADIO MEMORY PRESET BUTTONS ========== */
 /* ========== CAR RADIO MEMORY PRESET BUTTONS ========== */
 .presets {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 20px;
+  padding-top: 20px;
+  border-top: 2px dashed #b8a992;
+  margin-bottom: 22px;
 }
 
 .presets > span:first-child {
@@ -681,10 +682,28 @@ main > p:not([role="status"]) {
   flex: 1 1 45%;
   padding: 10px 12px;
 }
-.preset {
-  flex: 1 1 45%;
-  justify-content: space-between;
-}
+
+  /* Force the "Presets" label onto its own top row */
+  .presets > span:first-child {
+    flex: 1 1 100%;
+    margin-bottom: 2px;
+  }
+
+  /* Make preset buttons sit in a neat 2-column grid */
+  .preset {
+    flex: 1 1 calc(50% - 4px);
+    max-width: calc(50% - 4px);
+    justify-content: space-between;
+  }
+
+  /* Prevent long station names inside presets from overflowing */
+  .preset button:first-child {
+    flex: 1;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
 .catalog {
   margin: 12px;
