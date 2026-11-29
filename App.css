@@ -70,6 +70,8 @@ main {
   border-radius: 999px;
   background: linear-gradient(180deg, #d95338 0%, #b53820 100%);
   color: #fff8eb;
+  cursor: default;
+  pointer-events: none;
 }
 
 /* ========== STATUS MESSAGES & EMPTY STATE ========== */
@@ -367,7 +369,6 @@ main > p:not([role="status"]) {
 }
 
 /* ========== CAR RADIO MEMORY PRESET BUTTONS ========== */
-/* ========== CAR RADIO MEMORY PRESET BUTTONS ========== */
 .presets {
   display: flex;
   flex-wrap: wrap;
@@ -662,26 +663,56 @@ main > p:not([role="status"]) {
 
 /* ========== RESPONSIVE / MOBILE STYLES ========== */
 @media (max-width: 600px) {
-.topbar {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
-}
+  .topbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .topbar h1 {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .topbar-actions {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .topbar-actions button {
+    padding: 5px 8px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
 .radio {
   margin: 12px;
   padding: 16px;
   border-width: 4px;
 }
+
 .radio img {
   width: 56px;
   height: 56px;
   margin-right: 12px;
 }
-.controls button {
-  flex: 1 1 45%;
-  padding: 10px 12px;
-}
+
+  .controls {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .controls button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 9px 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   /* Force the "Presets" label onto its own top row */
   .presets > span:first-child {
