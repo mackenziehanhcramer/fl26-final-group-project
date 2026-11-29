@@ -18,13 +18,16 @@ Using Spotify's API, we were able to successfully integrate music and playing di
 
 ##  Project description and functionality:
 ### Project description:
-A user is able to log onto the website and directly input a playlist (taken from Spotify). From there, they can specify the friend's name the playlist is coming from and a station will automatically populate on the screen.
+A user is able to open the website and directly input a playlist (taken from Spotify). From there, they can specify the friend's name the playlist is coming from and a station will automatically populate on the screen.
 
 ### Functionality:
 A user can do a few things such as
 - add new stations: inputting new stations from the button on the top right
 - play and pause music: around the middle of the page is a button users can press to pause or play a station. This provides a little more benefit than a classic station where you can't pause a song
 - save a station through preset: all friends' stations are saved, but if there are specific stations that are particularly enjoyable than you are able to simply press that preset button to make it easier to go back to
+- search the catalog by friend's name, playlist title, or frequency
+- switch stations using the dial, previous/next buttons, or catalog
+- keep stations and presets after refreshing through localStorage in the same browser
 
 ##  What was learned, mistakes, challenges, etc.:
 ### Challenges and Mistakes
@@ -35,3 +38,5 @@ We ran into a few unexpected challenges which we had to pivot from.
 
 ### Takeaways
 This project was pretty fun, but there were some issues that arose that may be slightly unexpected. As a team, we primarily split different files and sections across one another. While helpful logistically, understanding how to fit all these different files with one another (especially to preserve the functionality originally designed and hoped for), was an ongoing challenge we had to navigate.
+
+We built the interface in React. Spotify’s public oEmbed API supplies playlist titles and artwork, while its iFrame API connects our playback controls to the embedded player. We use localStorage to save stations and presets between visits in the same browser. Integrating these features taught us how React state, effects, and external APIs work together.
